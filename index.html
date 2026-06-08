@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ember">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#2a1208">
+  <meta name="msapplication-TileColor" content="#2a1208">
+
+  <!-- iOS touch icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" sizes="167x167" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" sizes="152x152" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJgAAACYCAYAAAAYwiAhAAAFiklEQVR4nO2dPW4cRxBGawnBBgQ4VSonApzoGo50DB1Lx1CkazAxoMROmRogYCVyQKy0HM5Pd09Vd1XXexFB7M425nv4qnZJkBdR4P2b1981rgO+uH94vJy9RvMFkCoXrbJVPwmxclMrWvGDEQtuKRXtruRByAVLSp3YtRCxoIS9NttsMOSCUvZcWRUMuaCWLWeKdjCAVl4IRntBK2vu3B09AKCGpUOMSDDlh2C0F2hx6xINBqbcidBeoM/VKRoMTEEwMOXCeARLaDAwBcHAFAQDUxAMTEEwMAXBwJRXow/gjU8f3v1y9hofP3/9pnGWGUj7OZiGSLVkFC+NYCOEOiKDcNMK5lGoI2YUbjrBIoq1ZCbRphBsBqm2iC5baMFmFmtJVNFCCpZJrCXRRAslWGaxlkQRLYRgnsR6+/t/3/75+1c35/EummvBPIkl8iTX9WtPkon4Fc3tzyK9yeUdr/fLXYN5vVG37XXFW4td8dRmrhrMq1zR8HQf3Qjm6aYsWWuvve97wMv9HD4ivdyILUok8joqr4wcmUMbzLtcszDyPg8TLIJcpSPQ86i8Mup+DxEsglwzMuK+dxcsily1rRShxUT63/+ugs0q19nn9aZnDt0EiyJXFnrl0UWwSHKdbaEoLSbSJxdzwSLJlRHrfEwFiyaXVvtEajER25zMBJtVrt/+/EP1el6wystEsGhywRMWuakLFlGu2vaatcVE9PNz89sUo7CWIKJkmqgKFrG94CWaOaoJFlGumnZZjsXSMVn7Ol7QylNFsIhywTEauabdwXq3SsQW0+C0YBHbqzbsrXFYMyZbXtcDZ/M9JVhEuaCeMzmnG5GjW2T06/emWbAs7XU0BmvHZFRa807VYF7aw8s5etAkWJb2gue05J6qwWopHX9ZxmQL1YJFbS9vY8nbeUqpzZ8GA1OqBIvaXi3Ujr1MY7LGAxoMTCkWLFN7wTGlPqRoMK2fPWo/L+qiX0MKwWAcRYIxHmGNEi9osAVn3w1mejdZwqFgtBfsceTH9A3mfZH2fr6zTC9YDVrjjTH5EwQDU3YFy7Z//fvlL1fXicKeJzQYmDK1YC0L9Nn2aXn+zIv+1ILBeDYFy7Z/3dLaYtl2r1u2fKHBNqiVJbNceyAYmDKtYBqLc2krabTXrIv+tIKBDxDsgKN2YvfaZ1WwzO8g19iSCLmes+YNDQamTCmYxcK8bCuL9ppx0Z9SMPADglVwbS12r3KmFMzyn7RbyuX9n8u3MKVgIvHCinbeUqYVTCROaFHO2cLUgon4D8/7+c4yvWAifkP0ei5NUggm4i9Mb+exIo1gIn5C9XKOHqQSTGR8uKNfvzfpBBMZF3I2uUSSCibSP+yMcokkFkykX+hZ5RJJLpiIffiZ5RLZEOzj56/T/drIHlYSZJNrzZv0DXZFW4Zscm2BYDdoSYFcP0GwBWflQK7nvBp9AI8giR40GJiyKVi2d5Jwji1faDAwBcHAFAQDU3YFYw+DEvY8ocHAFAQDUxAMTDkUjD0M9jjygwYDU4oEo8VgjRIvaDAwBcHAlGLBGJNwS6kPNBiYUiUYLQYidR7QYGBKtWC0WG5q86fBwJQmwWixnLTkToOBKc2C0WK5aM2bBgNTTglGi+XgTM6nGwzJ5uZsvnf3D48XrcMA3HL/8HhR2cFosTnRyFVtyUeyudDK807kqco0LoZkc6CR49UpPqYAU34IRouBiG57iRg1GJLFxCK3Z4JpfmSBZLHQymvp0IsGQ7J8WMkl0mHJRzLfWOezKpj2p/tI5hPNXLac2WwwJJubHnKJiBRJ9P7N6+9ah/n04R1/InwwljvXkqIdjMV/HnrKJVLYYLdotRlN1h/tD1FLaG4mDdGQrB9n5WqdYiqj74xsSGZPq1waq9H/kLBa6crWK24AAAAASUVORK5CYII=">
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAHDklEQVR4nO3bv44URxDH8d4TAgnJKamdIDnhNRzxGDwWj0Hk17jEEgmkl1o6ySQ4uFtu9s/sTHdXdVV1fT+RZcHu7Mzv19W9dxyKkg/v3v7Uem3kc//weNB4XdEXJfQYQbIM3S9E6GGptwzNf5ngw5PWIty1/CXCD29aM1nVGoKPCGqmwe4JQPgRRU1WdxWA8COavZndLADhR1R7snuzAIQf0W1leLUAhB+zuJXlqwUg/JjNWqabfg4AzOKiAKz+mNW1bN9t/QFgJucZZwuE1H4VgNUfWSyzzgRAahQAqd2VwvYH+RwzzwRAahQAqR3Y/iAzJgBSowBIjQIgNQqA1CgAUqMASI0CIDUKgNQoAFKjAEiNAiA1CoDUXllfwMw+f3z/Wuq1Pn35+kPqtfCC3wYVIBn0WhSjDwWoZBn2vSjFfhRgQ4TAb6EQ6yjAFTOEfg1lOEUBns0c+jWUgQKYB//3P/778f3bG9NryFyEtAWwDn4pT+E//rd1CUrJWYRUPwfwEHrPlvcnSxlSTACPwV+u/kcepsC52Ysw/a9CRAn/rf9vyeP9kzTtFmj2BzfS8V7OOA2m2wJ5D/6eVd7jVmhppiJMtQXyHv5ZzHSfp5gAUR5IzR7f+xQ4ij4Nwk+AGcPf8uetRLn/a8IegqPf+JlEPiSHnADRwt+6mkeZAkfRnkspAQsQ7Sb3hpgS6AqzBYp2YzOLtCUKMQGihl9q9Y42BY4iPDf3BYhwE7HO+/NzXQDvN+8W6VU76hQoxfdzdFsAzzdti1ZYKYE8lwXwerPQx+NzdVcAjzephvYqHXkKlOLv+boqgLebU6slnL/99eeQ9/HE03N2UwBPNwX6vDxvFwXwcjN69Kz+GadAKT6eu3kBPNwE2LF+/qYFsP7wUqxW4xmmQCm2OTArQPbwn297WrZBPe/vjVUezLdAgCWTAmRf/aV5uY5eFrkYXgDCv77dad0G9V6PJ6PzMbQAs4QfukbmhDNAA6+rrdfr8mxYAVj9n2xtc3q2QTMZlZchBZgp/N5XWe/XV2NEbtgCVYgSrijX6YF6AWZa/Xvt3d6wDXqhnR/VAswU/mirarTrvUUzR2yBkJpaAWZa/SXUbmvYBp3SyhMTYIeo24mo1z2SSgFY/U+1ruZMgVMauRIvAOGHJul8sQVCaqIFYPW/1LuNYRt0STJnTIAN0Q+S0a9fGwVAamIFYPtzSWr7wjboklTemABITaQArP6wIJE7JsANGv/u1+L1OAiv6y4Aqz8s9eaPCYDUKIACrW9t+DZIXlcB2P7Ag54cMgFWzHZwnO3zSKEAwrS3KWyDZDUXgO0PPGnNIxNA2L9//xP69bOhAEiNAlzRe2DUWqV7X5eD8KWmArD/h0ctuWQCKJGeAuz9dVAARVKhJfx6KABSowBnpA+Kvau39OrPQfhUdQE4AMOz2nwyAQZoXcXZ++ujAIPUhpnwj0EBkBoFWNA+IO5d1bVXfw7CLygAUqsqAN8A9dta3dn796vJKRPAwFrICf94FACpUYBnow+G56v96NWfg/ATCoDUKICh46rP3t8OBXj2/dsbk2+4rMJv9Xm9oQALWUKR5XPuQQHOzB6O2T9fLQpwxawhmfVz9aAAK2YLy2yfRwoFuGGW0MzyOTRQgA3RwxP9+rVRgB2ihijqdY9EAXaKFqZo12uFAlSIEqoo1+kBBajkPVzer88bCtDAa8i8XpdnFKCRt7B5u54oqgrw6ctXfod8wUvovFyHFzU5ZQJ0sg6f9ftHRwEEWIWQ8PejAEJGh5Hwy6AAgkaFkvDLoQDCtMNJ+GVVF4BvgrZphZTwb6vN5yutC8mOsMbAFgipUQCkRgGQWlMBOAjDo5ZcMgGQGgVAahQAqTUXgHMAPGnNIxMAqVEApNZVALZB8KAnh0wApEYBkFp3AdgGwVJv/pgASE2kAEwBWJDIHRMAqYkVgCmAkaTyxgRAahQAqYkWgG0QRpDMGRMAqYkXgCkATdL5UpkAlAAaNHLFFgipqRWAKQBJWnliAiA11QIwBSBBM0fqE4ASoId2ftgCIbUhBWAKoMWI3AybAJQANUbl5e7+4fEw4o0Ab+4fHg9DzwBMAewxMifDD8GUALeMzsddKU+jYOSbUgJcMzIXx8zzNShSMysAUwBLVnn4VQCLb4MoAUoZn4Nl1s23QJQgN+vnf1IAq58JWN8E2LB47ucZv5gAlAAjeAh/KQ62QEuUIAdPz/lqASx/PcLTzYE8q+e7lunVCUAJIM1b+EvZ2AJRAkjxGP5SdpwBKAF6eQ1/KTsPwZQArTyHv5SKb4EoAWp5D38ppTSF+sO7tz9b/p6Ezx/fv7Z6b+wTIfhHTT8HYBpgTaTwl9I4AZaspgGTwB8vP92tIbqSW5SBItiz/G3OXmpbmZFloAR2RoVfa9v9PzFsBVwTcOA+AAAAAElFTkSuQmCC">
+
+  <!-- iOS Splash Screen — covers most iPhones -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>Ember — Your Reading Sanctuary</title>
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<!-- epub.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --paper:      #f5ead8;
+  --paper2:     #efe0c4;
+  --ink:        #2a1f0e;
+  --ink-light:  #5a4a35;
+  --ember:      #c9622f;
+  --ember2:     #e8832a;
+  --ember3:     #f5b84a;
+  --gold:       #c9962f;
+  --mahogany:   #3d1f0f;
+  --leather:    #5c2e12;
+  --smoke:      rgba(42,31,14,0.06);
+  --glow:       rgba(201,98,47,0.15);
+  --shadow:     rgba(42,31,14,0.35);
+  --page-width: min(680px, 94vw);
+  --font-size:  19px;
+  --line-height:1.85;
+  --font-family:'Crimson Text', 'Georgia', serif;
+}
+
+[data-theme="night"] {
+  --paper:      #1c1209;
+  --paper2:     #221608;
+  --ink:        #e8d5b8;
+  --ink-light:  #b09070;
+  --smoke:      rgba(232,213,184,0.04);
+  --glow:       rgba(201,98,47,0.25);
+  --shadow:     rgba(0,0,0,0.6);
+}
+
+[data-theme="parchment"] {
+  --paper:      #f8f0dc;
+  --paper2:     #ede4cc;
+  --ink:        #1a1208;
+  --ink-light:  #4a3a25;
+}
+
+[data-theme="sepia"] {
+  --paper:      #f0e0c0;
+  --paper2:     #e8d4a8;
+  --ink:        #3a2510;
+  --ink-light:  #6a4a28;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--mahogany);
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== PAPER TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ===== AMBIENT FIREPLACE GLOW ===== */
+#ambient-glow {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 100%, rgba(201,98,47,0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: flicker 4s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,100% { opacity: 1; }
+  25% { opacity: 0.85; }
+  50% { opacity: 0.95; }
+  75% { opacity: 0.80; }
+}
+
+/* ===== LIBRARY BACKGROUND ===== */
+#app {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+/* ===== TOP NAV ===== */
+#topnav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, rgba(61,31,15,0.97) 0%, rgba(61,31,15,0.90) 100%);
+  border-bottom: 1px solid rgba(201,150,47,0.3);
+  flex-shrink: 0;
+  transition: opacity 0.4s, transform 0.4s;
+}
+#topnav.hidden { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+
+.nav-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  color: var(--ember3);
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(245,184,74,0.6);
+  flex-shrink: 0;
+}
+
+.nav-sep { width: 1px; height: 18px; background: rgba(201,150,47,0.3); flex-shrink: 0; }
+
+#book-title-nav {
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  color: rgba(232,213,184,0.7);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: italic;
+}
+
+/* streak widget */
+#streak-widget {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(201,98,47,0.2);
+  border: 1px solid rgba(201,98,47,0.4);
+  padding: 4px 10px;
+  border-radius: 20px;
+  cursor: default;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+#streak-widget:hover { transform: scale(1.05); }
+#streak-fire { font-size: 16px; animation: pulse-fire 2s ease-in-out infinite; }
+@keyframes pulse-fire { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+#streak-count { font-family: 'Cinzel', serif; font-size: 13px; color: var(--ember3); }
+#streak-label { font-size: 11px; color: rgba(232,213,184,0.5); }
+
+/* xp bar in nav */
+#xp-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#level-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: var(--ember3);
+  background: rgba(201,150,47,0.15);
+  border: 1px solid rgba(201,150,47,0.4);
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+#xp-bar-wrap {
+  width: 80px;
+  height: 5px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  overflow: visible;
+  cursor: pointer;
+  title: "XP Progress";
+}
+#xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember), var(--ember3));
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 0 6px rgba(245,184,74,0.5);
+}
+
+/* nav icon buttons */
+.nav-icon-btn {
+  background: none;
+  border: 1px solid rgba(201,150,47,0.25);
+  color: rgba(232,213,184,0.7);
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.nav-icon-btn:hover {
+  background: rgba(201,98,47,0.2);
+  border-color: rgba(201,98,47,0.5);
+  color: var(--ember3);
+}
+.nav-icon-btn.active {
+  background: rgba(201,98,47,0.3);
+  border-color: var(--ember);
+  color: var(--ember3);
+}
+
+/* page nav */
+#page-nav-group {
+  display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+}
+.pn-btn {
+  background: none;
+  border: 1px solid rgba(201,150,47,0.25);
+  color: rgba(232,213,184,0.7);
+  width: 26px; height: 26px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.pn-btn:hover { background: rgba(201,98,47,0.2); color: var(--ember3); }
+.pn-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+#page-input-nav {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(201,150,47,0.25);
+  color: rgba(232,213,184,0.9);
+  width: 46px;
+  text-align: center;
+  padding: 3px 4px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-family: 'Lora', serif;
+}
+#page-input-nav:focus { outline: none; border-color: var(--ember); }
+#page-total-nav { font-size: 11px; color: rgba(232,213,184,0.4); }
+
+/* ===== MAIN CONTENT AREA ===== */
+#main-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== LANDING / DROP ZONE ===== */
+#landing {
+  position: absolute; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: linear-gradient(160deg, #3d1f0f 0%, #2a1208 50%, #1c0d05 100%);
+  z-index: 20;
+  padding: 20px;
+}
+#landing.gone { animation: fadeout 0.6s ease forwards; pointer-events: none; }
+@keyframes fadeout { to { opacity: 0; transform: scale(0.96); } }
+
+.landing-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,98,47,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+@keyframes glow-pulse { 0%,100%{transform:scale(1);opacity:0.8} 50%{transform:scale(1.1);opacity:1} }
+
+.landing-icon { font-size: 64px; animation: float 3s ease-in-out infinite; position: relative; z-index: 1; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.landing-title {
+  font-family: 'Cinzel', serif;
+  font-size: 42px;
+  color: var(--ember3);
+  text-shadow: 0 0 40px rgba(245,184,74,0.5), 0 2px 8px rgba(0,0,0,0.5);
+  letter-spacing: 4px;
+  position: relative; z-index: 1;
+}
+.landing-sub {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  color: rgba(232,213,184,0.5);
+  font-size: 15px;
+  position: relative; z-index: 1;
+}
+
+.drop-zone {
+  border: 2px dashed rgba(201,150,47,0.35);
+  border-radius: 20px;
+  padding: 36px 60px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  background: rgba(201,98,47,0.05);
+  position: relative; z-index: 1;
+  max-width: 480px; width: 100%;
+}
+.drop-zone:hover, .drop-zone.dragover {
+  border-color: var(--ember);
+  background: rgba(201,98,47,0.12);
+  transform: scale(1.01);
+}
+.drop-zone-icon { font-size: 40px; }
+.drop-zone-text { font-family: 'Lora', serif; color: rgba(232,213,184,0.6); font-size: 14px; line-height: 1.6; }
+.drop-zone-formats { font-size: 11px; color: rgba(232,213,184,0.3); letter-spacing: 1px; }
+
+.ember-btn {
+  background: linear-gradient(135deg, var(--ember), var(--ember2));
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(201,98,47,0.4);
+  transition: all 0.2s;
+}
+.ember-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(201,98,47,0.6);
+}
+
+#file-input { display: none; }
+
+/* ===== STATS STRIP (below landing) ===== */
+.stats-strip {
+  display: flex;
+  gap: 24px;
+  position: relative; z-index: 1;
+}
+.stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,150,47,0.15);
+  border-radius: 12px;
+}
+.stat-pill-val {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: var(--ember3);
+}
+.stat-pill-label { font-size: 10px; color: rgba(232,213,184,0.35); letter-spacing: 0.5px; }
+
+/* ===== READING VIEW ===== */
+#reader-shell {
+  flex: 1;
+  display: none;
+  overflow: hidden;
+  flex-direction: column;
+  background: var(--paper);
+  position: relative;
+}
+#reader-shell.active { display: flex; }
+
+/* Reading progress bar (top edge) */
+#read-progress-bar {
+  position: absolute;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ember), var(--ember3));
+  width: 0%;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px rgba(245,184,74,0.6);
+  z-index: 50;
+}
+
+/* Scroll container */
+#scroll-container {
+  flex: 1;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  background: var(--paper);
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,98,47,0.3) transparent;
+}
+
+/* The actual page canvas wrapper */
+#pages-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 120px;
+  gap: 20px;
+  max-width: 100%;
+}
+
+.page-slot {
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(42,31,14,0.12),
+    0 8px 32px rgba(42,31,14,0.18),
+    inset 0 0 0 1px rgba(42,31,14,0.06);
+  border-radius: 2px;
+  position: relative;
+  flex-shrink: 0;
+  transition: box-shadow 0.3s;
+}
+.page-slot:hover {
+  box-shadow:
+    0 4px 12px rgba(42,31,14,0.15),
+    0 16px 48px rgba(42,31,14,0.22),
+    inset 0 0 0 1px rgba(42,31,14,0.08);
+}
+.page-slot canvas { display: block; }
+.page-placeholder-inner {
+  background: #faf6f0;
+  display: flex; align-items: center; justify-content: center;
+}
+.page-num-label {
+  position: absolute;
+  bottom: 7px; right: 10px;
+  font-family: 'Lora', serif;
+  font-size: 10px;
+  color: rgba(42,31,14,0.25);
+  pointer-events: none;
+}
+
+/* EPUB text container */
+#epub-container {
+  display: none;
+  flex: 1;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding: 48px 0 120px;
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,98,47,0.3) transparent;
+  justify-content: center;
+}
+#epub-container.active { display: flex; }
+#epub-text {
+  width: var(--page-width);
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  color: var(--ink);
+  position: relative;
+}
+#epub-text h1, #epub-text h2, #epub-text h3 {
+  font-family: 'Lora', serif;
+  color: var(--ember);
+  margin: 1.5em 0 0.6em;
+}
+#epub-text p { margin-bottom: 0.9em; text-align: justify; text-indent: 1.5em; }
+#epub-text p:first-of-type { text-indent: 0; }
+#epub-text img { max-width: 100%; border-radius: 4px; margin: 1em auto; display: block; }
+
+/* ===== LOADING SCREEN ===== */
+#loading-screen {
+  position: absolute; inset: 0;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  z-index: 30;
+}
+#loading-screen.gone { animation: fadeout 0.5s ease forwards; pointer-events: none; }
+.ember-spinner {
+  width: 50px; height: 50px;
+  border: 3px solid rgba(201,98,47,0.15);
+  border-top-color: var(--ember);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-msg {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-light);
+}
+#loading-pct-text {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  color: var(--ember);
+}
+
+/* ===== SETTINGS PANEL ===== */
+#settings-panel {
+  position: absolute;
+  top: 0; right: 0;
+  width: 280px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(61,31,15,0.98) 0%, rgba(42,20,8,0.98) 100%);
+  border-left: 1px solid rgba(201,150,47,0.25);
+  z-index: 40;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+  gap: 20px;
+  overflow-y: auto;
+}
+#settings-panel.open { transform: translateX(0); }
+
+.settings-title {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--ember3);
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid rgba(201,150,47,0.2);
+  padding-bottom: 12px;
+}
+.setting-group { display: flex; flex-direction: column; gap: 10px; }
+.setting-label {
+  font-size: 11px;
+  color: rgba(232,213,184,0.45);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* theme swatches */
+.theme-swatches { display: flex; gap: 8px; }
+.swatch {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.swatch:hover { transform: scale(1.1); }
+.swatch.active-swatch { border-color: var(--ember); }
+.swatch-day     { background: #f5ead8; }
+.swatch-night   { background: #1c1209; }
+.swatch-parchment { background: #f8f0dc; }
+.swatch-sepia   { background: #f0e0c0; }
+
+/* font size slider */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(201,150,47,0.2);
+  border-radius: 2px;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--ember);
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(201,98,47,0.5);
+}
+
+/* font family select */
+.setting-select {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(201,150,47,0.25);
+  color: rgba(232,213,184,0.8);
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  flex: 1;
+}
+.setting-select:focus { outline: none; border-color: var(--ember); }
+
+/* toggle switch */
+.toggle-switch {
+  width: 38px; height: 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid rgba(201,150,47,0.25);
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.toggle-switch.on { background: var(--ember); border-color: var(--ember); }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  top: 2px; left: 2px;
+  transition: transform 0.2s;
+}
+.toggle-switch.on::after { transform: translateX(18px); }
+
+/* ===== BOTTOM STATUS BAR ===== */
+#statusbar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 38px;
+  background: linear-gradient(0deg, rgba(61,31,15,0.97) 0%, rgba(61,31,15,0.90) 100%);
+  border-top: 1px solid rgba(201,150,47,0.2);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  z-index: 30;
+  font-size: 11px;
+  color: rgba(232,213,184,0.45);
+  transition: opacity 0.4s, transform 0.4s;
+}
+#statusbar.hidden { opacity: 0; transform: translateY(100%); pointer-events: none; }
+
+.sb-item { display: flex; align-items: center; gap: 5px; }
+.sb-accent { color: var(--ember3); }
+.sb-sep { width: 1px; height: 14px; background: rgba(201,150,47,0.2); }
+#session-timer { font-family: 'Cinzel', serif; color: var(--ember3); font-size: 12px; }
+#wpm-display { color: rgba(232,213,184,0.5); }
+.sb-flex { flex: 1; }
+
+/* ===== TOAST NOTIFICATIONS ===== */
+#toast-container {
+  position: fixed;
+  bottom: 55px; right: 20px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  z-index: 100;
+}
+.toast {
+  background: linear-gradient(135deg, rgba(61,31,15,0.97), rgba(42,20,8,0.97));
+  border: 1px solid rgba(201,150,47,0.4);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  color: rgba(232,213,184,0.9);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  animation: toast-in 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  max-width: 300px;
+}
+.toast.out { animation: toast-out 0.35s ease forwards; }
+@keyframes toast-in { from{transform:translateX(120%);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes toast-out { to{transform:translateX(120%);opacity:0} }
+.toast-icon { font-size: 20px; flex-shrink: 0; }
+.toast-title { font-weight: 600; color: var(--ember3); font-size: 12px; }
+.toast-msg { font-size: 12px; color: rgba(232,213,184,0.65); }
+
+/* ===== MILESTONE OVERLAY ===== */
+#milestone-overlay {
+  position: fixed; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+#milestone-overlay.show { opacity: 1; pointer-events: all; }
+.milestone-card {
+  background: linear-gradient(135deg, #3d1f0f, #2a1208);
+  border: 2px solid rgba(201,150,47,0.6);
+  border-radius: 20px;
+  padding: 36px 48px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,150,47,0.1);
+  animation: card-pop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes card-pop { from{transform:scale(0.6);opacity:0} }
+.milestone-emoji { font-size: 56px; animation: bounce 0.6s ease 0.3s both; }
+@keyframes bounce { 0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.milestone-title { font-family: 'Cinzel', serif; font-size: 22px; color: var(--ember3); letter-spacing: 2px; }
+.milestone-sub { font-family: 'Lora', serif; font-style: italic; color: rgba(232,213,184,0.6); font-size: 14px; }
+#milestone-close {
+  margin-top: 8px;
+  background: var(--ember);
+  border: none;
+  color: #fff;
+  padding: 10px 28px;
+  border-radius: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.2s;
+}
+#milestone-close:hover { opacity: 0.85; }
+
+/* ===== FOCUS MODE ===== */
+body.focus-mode #topnav { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+body.focus-mode #statusbar { opacity: 0; transform: translateY(100%); pointer-events: none; }
+body.focus-mode #scroll-container { padding-top: 8px; }
+
+/* ===== JUST ONE MORE NUDGE ===== */
+#one-more-nudge {
+  position: fixed;
+  bottom: 55px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, rgba(61,31,15,0.95), rgba(42,20,8,0.95));
+  border: 1px solid rgba(201,150,47,0.35);
+  border-radius: 24px;
+  padding: 10px 22px;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(232,213,184,0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  z-index: 99;
+  white-space: nowrap;
+}
+#one-more-nudge.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201,98,47,0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201,98,47,0.5); }
+
+/* ===== ZOOM LEVEL DISPLAY ===== */
+#zoom-display {
+  font-size: 11px;
+  color: rgba(232,213,184,0.4);
+  min-width: 32px;
+  text-align: center;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .landing-title { font-size: 28px; }
+  .drop-zone { padding: 24px 24px; }
+  #streak-label, #xp-bar-wrap, #zoom-display { display: none; }
+}
+
+  /* ===== IOS INSTALL BANNER ===== */
+  #ios-install-banner {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(135deg, #3d1f0f, #2a1208);
+    border-top: 1px solid rgba(201,150,47,0.4);
+    padding: 14px 20px 28px; /* 28px bottom for iOS home indicator */
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 9998;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.4);
+  }
+  #ios-install-banner.visible { transform: translateY(0); }
+  .ios-banner-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c9622f, #e8832a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(201,98,47,0.4);
+  }
+  .ios-banner-text { flex: 1; }
+  .ios-banner-title {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: #f5b84a;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+  .ios-banner-sub {
+    font-family: 'Lora', serif;
+    font-size: 12px;
+    color: rgba(232,213,184,0.55);
+    line-height: 1.4;
+  }
+  .ios-banner-sub span {
+    color: rgba(232,213,184,0.85);
+    font-style: italic;
+  }
+  #ios-banner-close {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,150,47,0.25);
+    color: rgba(232,213,184,0.5);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  #ios-banner-close:hover { background: rgba(201,98,47,0.3); color: #f5b84a; }
+
+  /* Safe area insets for iPhone X+ notch */
+  #statusbar { padding-bottom: env(safe-area-inset-bottom, 0); }
+  #topnav { padding-top: env(safe-area-inset-top, 0); }
+  body { padding-left: env(safe-area-inset-left, 0); padding-right: env(safe-area-inset-right, 0); }
+
+  /* Prevent iOS rubber-band scroll on body */
+  html, body { overscroll-behavior: none; -webkit-overflow-scrolling: touch; }
+
+  /* Better touch targets on mobile */
+  @media (max-width: 768px) {
+    .nav-icon-btn, .pn-btn { min-width: 36px; min-height: 36px; }
+    #topnav { padding: 10px 12px; gap: 8px; }
+    #statusbar { height: 44px; font-size: 12px; }
+    #level-badge { display: none; }
+  }
+
+</style>
+</head>
+<body data-theme="day">
+
+<div id="ambient-glow"></div>
+
+<div id="app">
+  <!-- TOP NAV -->
+  <nav id="topnav">
+    <span class="nav-brand">EMBER</span>
+    <div class="nav-sep"></div>
+    <span id="book-title-nav">No book open</span>
+    <div class="nav-sep"></div>
+
+    <div id="streak-widget" title="Your reading streak">
+      <span id="streak-fire">🔥</span>
+      <span id="streak-count">0</span>
+      <span id="streak-label">day streak</span>
+    </div>
+
+    <div class="nav-sep"></div>
+
+    <div id="xp-container" title="Reading XP">
+      <span id="level-badge">Lv 1</span>
+      <div id="xp-bar-wrap">
+        <div id="xp-bar-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="nav-sep"></div>
+
+    <div id="page-nav-group">
+      <button class="pn-btn" id="prev-btn" disabled>‹</button>
+      <input id="page-input-nav" type="number" min="1" value="1" />
+      <span id="page-total-nav">/ —</span>
+      <button class="pn-btn" id="next-btn" disabled>›</button>
+    </div>
+
+    <div class="nav-sep"></div>
+    <span id="zoom-display">100%</span>
+
+    <button class="nav-icon-btn" id="zoom-out-btn" title="Zoom out">−</button>
+    <button class="nav-icon-btn" id="zoom-in-btn" title="Zoom in">+</button>
+    <button class="nav-icon-btn" id="focus-btn" title="Focus mode (F)">⊡</button>
+    <button class="nav-icon-btn" id="sound-btn" title="Ambient sounds">🔕</button>
+    <button class="nav-icon-btn" id="settings-btn" title="Settings">⚙</button>
+  </nav>
+
+  <!-- MAIN AREA -->
+  <div id="main-area">
+
+    <!-- LANDING -->
+    <div id="landing">
+      <div class="landing-glow"></div>
+      <div class="landing-icon">📚</div>
+      <div class="landing-title">EMBER</div>
+      <div class="landing-sub">Your sanctuary for deep reading</div>
+
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept=".pdf,.epub">
+        <div class="drop-zone-icon">📖</div>
+        <div class="drop-zone-text">Drop your book here<br>or click to browse</div>
+        <div class="drop-zone-formats">PDF · EPUB</div>
+        <button class="ember-btn" onclick="document.getElementById('file-input').click()">Open a Book</button>
+      </div>
+
+      <div class="stats-strip" id="landing-stats">
+        <div class="stat-pill">
+          <div class="stat-pill-val" id="stat-pages">0</div>
+          <div class="stat-pill-label">PAGES READ</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" id="stat-minutes">0</div>
+          <div class="stat-pill-label">MIN TODAY</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" id="stat-books">0</div>
+          <div class="stat-pill-label">BOOKS OPENED</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-val" id="stat-streak2">0</div>
+          <div class="stat-pill-label">DAY STREAK</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- READER SHELL (PDF) -->
+    <div id="reader-shell">
+      <div id="read-progress-bar"></div>
+      <div id="loading-screen" class="gone">
+        <div class="ember-spinner"></div>
+        <div id="loading-pct-text">0%</div>
+        <div class="loading-msg">Warming up the pages…</div>
+      </div>
+      <div id="scroll-container">
+        <div id="pages-wrapper"></div>
+      </div>
+    </div>
+
+    <!-- EPUB READER -->
+    <div id="epub-container">
+      <div id="epub-text"></div>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div id="settings-panel">
+      <div class="settings-title">⚙ READER SETTINGS</div>
+
+      <div class="setting-group">
+        <div class="setting-label">Theme</div>
+        <div class="theme-swatches">
+          <div class="swatch swatch-day active-swatch" data-theme="day" title="Day"></div>
+          <div class="swatch swatch-night" data-theme="night" title="Night"></div>
+          <div class="swatch swatch-parchment" data-theme="parchment" title="Parchment"></div>
+          <div class="swatch swatch-sepia" data-theme="sepia" title="Sepia"></div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Font Size</div>
+        <input type="range" id="font-size-slider" min="14" max="28" value="19">
+        <div class="setting-row">
+          <span style="font-size:11px;color:rgba(232,213,184,0.35)">Aa</span>
+          <span id="font-size-val" style="font-size:11px;color:var(--ember3)">19px</span>
+          <span style="font-size:16px;color:rgba(232,213,184,0.35)">Aa</span>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Reading Font</div>
+        <select class="setting-select" id="font-family-select">
+          <option value="'Crimson Text', serif">Crimson Text</option>
+          <option value="'Lora', serif">Lora</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="'Palatino Linotype', serif">Palatino</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Line Spacing</div>
+        <input type="range" id="line-height-slider" min="140" max="220" value="185">
+        <div class="setting-row">
+          <span style="font-size:11px;color:rgba(232,213,184,0.35)">Tight</span>
+          <span id="line-height-val" style="font-size:11px;color:var(--ember3)">1.85</span>
+          <span style="font-size:11px;color:rgba(232,213,184,0.35)">Airy</span>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Features</div>
+        <div class="setting-row">
+          <span style="font-size:12px;color:rgba(232,213,184,0.6)">Nudge reminders</span>
+          <div class="toggle-switch on" id="nudge-toggle"></div>
+        </div>
+        <div class="setting-row">
+          <span style="font-size:12px;color:rgba(232,213,184,0.6)">Milestone popups</span>
+          <div class="toggle-switch on" id="milestone-toggle"></div>
+        </div>
+        <div class="setting-row">
+          <span style="font-size:12px;color:rgba(232,213,184,0.6)">Ambient fireplace</span>
+          <div class="toggle-switch" id="ambient-sound-toggle2"></div>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">Your Stats</div>
+        <div style="font-size:12px;color:rgba(232,213,184,0.5);line-height:1.8">
+          Total pages: <span id="settings-total-pages" style="color:var(--ember3)">0</span><br>
+          Total sessions: <span id="settings-sessions" style="color:var(--ember3)">0</span><br>
+          Best streak: <span id="settings-best-streak" style="color:var(--ember3)">0</span> days<br>
+          XP earned: <span id="settings-xp" style="color:var(--ember3)">0</span>
+        </div>
+      </div>
+
+      <button class="ember-btn" onclick="document.getElementById('file-input').click()" style="margin-top:auto">
+        Open Another Book
+      </button>
+    </div>
+
+  </div><!-- /main-area -->
+
+  <!-- BOTTOM STATUS BAR -->
+  <div id="statusbar">
+    <div class="sb-item">📖 <span id="session-pages-count" class="sb-accent">0</span> pages this session</div>
+    <div class="sb-sep"></div>
+    <div class="sb-item">⏱ <span id="session-timer">00:00</span></div>
+    <div class="sb-sep"></div>
+    <div id="wpm-display" class="sb-item">— wpm</div>
+    <div class="sb-flex"></div>
+    <div class="sb-item" id="daily-goal-bar" style="gap:6px">
+      Goal: <span id="goal-current" class="sb-accent">0</span>/<span id="goal-target">30</span> min
+    </div>
+  </div>
+</div><!-- /app -->
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- JUST ONE MORE NUDGE -->
+<div id="one-more-nudge">📖 Just one more page…</div>
+
+<!-- MILESTONE OVERLAY -->
+<div id="milestone-overlay">
+  <div class="milestone-card">
+    <div class="milestone-emoji" id="milestone-emoji">🏆</div>
+    <div class="milestone-title" id="milestone-title">MILESTONE</div>
+    <div class="milestone-sub" id="milestone-sub">Keep going!</div>
+    <button id="milestone-close">CONTINUE READING</button>
+  </div>
+</div>
+
+<script>
+// =============================================
+// EMBER READER — Core JS
+// =============================================
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// ===== STATE =====
+const state = {
+  // Book state
+  pdfDoc: null,
+  epubDoc: null,
+  mode: null, // 'pdf' | 'epub'
+  totalPages: 0,
+  currentPage: 1,
+  zoom: 1.0,
+  pageSlots: {},
+  pendingRenders: new Set(),
+  rendering: false,
+  pageObserver: null,
+
+  // Reading stats (persisted)
+  stats: loadStats(),
+
+  // Session tracking
+  sessionStart: Date.now(),
+  sessionPages: 0,
+  lastPageTime: Date.now(),
+  wordsSeen: 0,
+  idleTimer: null,
+  nudgeTimer: null,
+  nudgeShown: false,
+
+  // Settings
+  nudgeEnabled: true,
+  milestoneEnabled: true,
+
+  // Audio
+  audioCtx: null,
+  fireNodes: [],
+  soundOn: false,
+};
+
+function loadStats() {
+  try {
+    const s = JSON.parse(localStorage.getItem('ember_stats') || '{}');
+    return {
+      totalPagesEver: s.totalPagesEver || 0,
+      totalSessions: s.totalSessions || 0,
+      bestStreak: s.bestStreak || 0,
+      currentStreak: s.currentStreak || 0,
+      lastReadDate: s.lastReadDate || null,
+      xp: s.xp || 0,
+      level: s.level || 1,
+      xpToNext: s.xpToNext || 100,
+      booksOpened: s.booksOpened || 0,
+      totalMinutes: s.totalMinutes || 0,
+      todayMinutes: s.todayMinutes || 0,
+      todayDate: s.todayDate || null,
+      pageMilestones: s.pageMilestones || [],
+    };
+  } catch(e) { return { totalPagesEver:0, totalSessions:0, bestStreak:0, currentStreak:0, lastReadDate:null, xp:0, level:1, xpToNext:100, booksOpened:0, totalMinutes:0, todayMinutes:0, todayDate:null, pageMilestones:[] }; }
+}
+
+function saveStats() {
+  localStorage.setItem('ember_stats', JSON.stringify(state.stats));
+}
+
+// ===== STREAK MANAGEMENT =====
+function updateStreak() {
+  const today = new Date().toDateString();
+  const last = state.stats.lastReadDate;
+  if (last === today) return; // already counted today
+
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  if (last === yesterday) {
+    state.stats.currentStreak++;
+  } else if (last !== today) {
+    state.stats.currentStreak = 1;
+  }
+  state.stats.lastReadDate = today;
+  state.stats.bestStreak = Math.max(state.stats.bestStreak, state.stats.currentStreak);
+  saveStats();
+  renderStreak();
+
+  if (state.stats.currentStreak > 1) {
+    showToast('🔥', 'Streak Extended!', `${state.stats.currentStreak} days in a row. You're on fire!`);
+  }
+}
+
+function renderStreak() {
+  document.getElementById('streak-count').textContent = state.stats.currentStreak;
+  document.getElementById('stat-streak2').textContent = state.stats.currentStreak;
+}
+
+// ===== XP & LEVELS =====
+const LEVEL_NAMES = ['Curious Spark','Avid Reader','Bookworm','Scholar','Sage','Luminary','Bibliophile','Grand Reader','Arcane Scholar','Legendary Mind'];
+const XP_PER_PAGE = 10;
+const XP_PER_MINUTE = 5;
+
+function addXP(amount) {
+  state.stats.xp += amount;
+  while (state.stats.xp >= state.stats.xpToNext) {
+    state.stats.xp -= state.stats.xpToNext;
+    state.stats.level++;
+    state.stats.xpToNext = Math.floor(100 * Math.pow(1.4, state.stats.level - 1));
+    onLevelUp(state.stats.level);
+  }
+  saveStats();
+  renderXP();
+}
+
+function renderXP() {
+  const lvl = state.stats.level;
+  const pct = (state.stats.xp / state.stats.xpToNext * 100).toFixed(1);
+  document.getElementById('level-badge').textContent = `Lv ${lvl} · ${LEVEL_NAMES[Math.min(lvl-1, LEVEL_NAMES.length-1)]}`;
+  document.getElementById('xp-bar-fill').style.width = pct + '%';
+  document.getElementById('settings-xp').textContent = state.stats.xp + ' / ' + state.stats.xpToNext;
+}
+
+function onLevelUp(level) {
+  const name = LEVEL_NAMES[Math.min(level-1, LEVEL_NAMES.length-1)];
+  showMilestone('⬆️', `LEVEL ${level}!`, `You are now a "${name}"`);
+}
+
+// ===== SESSION TIMER =====
+let sessionInterval = null;
+
+function startSession() {
+  state.stats.totalSessions++;
+  state.stats.booksOpened++;
+  saveStats();
+  updateStreak();
+
+  const today = new Date().toDateString();
+  if (state.stats.todayDate !== today) {
+    state.stats.todayDate = today;
+    state.stats.todayMinutes = 0;
+  }
+
+  if (sessionInterval) clearInterval(sessionInterval);
+  sessionInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - state.sessionStart) / 1000);
+    const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+    const ss = String(elapsed % 60).padStart(2, '0');
+    document.getElementById('session-timer').textContent = `${mm}:${ss}`;
+
+    // Add XP for time
+    if (elapsed % 60 === 0 && elapsed > 0) {
+      addXP(XP_PER_MINUTE);
+      state.stats.todayMinutes++;
+      state.stats.totalMinutes++;
+      saveStats();
+      updateGoalDisplay();
+    }
+
+    // Update today's minutes in status bar
+    const todayMins = Math.floor(elapsed / 60);
+    document.getElementById('session-timer').textContent = `${mm}:${ss}`;
+    document.getElementById('goal-current').textContent = (state.stats.todayMinutes + Math.floor(elapsed/60));
+
+  }, 1000);
+}
+
+function updateGoalDisplay() {
+  document.getElementById('goal-current').textContent = state.stats.todayMinutes;
+  document.getElementById('stat-minutes').textContent = state.stats.todayMinutes;
+  if (state.stats.todayMinutes === 30) {
+    showMilestone('🎯', 'DAILY GOAL!', "30 minutes read today. You're building a habit!");
+  }
+}
+
+// ===== IDLE NUDGE =====
+function resetIdleTimer() {
+  if (state.idleTimer) clearTimeout(state.idleTimer);
+  if (state.nudgeTimer) clearTimeout(state.nudgeTimer);
+  hideNudge();
+  state.nudgeShown = false;
+
+  state.idleTimer = setTimeout(() => {
+    if (state.mode && state.nudgeEnabled) showNudge();
+  }, 45000); // 45 seconds idle
+}
+
+function showNudge() {
+  const nudges = [
+    '📖 Just one more page…',
+    '✨ The next chapter awaits…',
+    '🔥 Keep your streak alive!',
+    '🌙 A few more pages before bed?',
+    '💡 You\'re so close to the end of this chapter…',
+    '📚 Every page makes you smarter.',
+  ];
+  const el = document.getElementById('one-more-nudge');
+  el.textContent = nudges[Math.floor(Math.random() * nudges.length)];
+  el.classList.add('show');
+  state.nudgeTimer = setTimeout(hideNudge, 5000);
+}
+
+function hideNudge() {
+  document.getElementById('one-more-nudge').classList.remove('show');
+}
+
+// ===== PAGE MILESTONES =====
+const MILESTONES = [
+  { pages: 10,  emoji: '🌱', title: 'FIRST STEPS',    sub: '10 pages read. The journey begins!' },
+  { pages: 50,  emoji: '📖', title: 'GETTING INTO IT', sub: '50 pages! You\'re in the flow now.' },
+  { pages: 100, emoji: '💯', title: 'CENTURY',        sub: '100 pages — that\'s impressive!' },
+  { pages: 250, emoji: '🔥', title: 'ON FIRE',        sub: '250 pages. You\'re unstoppable.' },
+  { pages: 500, emoji: '⭐', title: 'HALF THOUSAND',  sub: '500 pages read. True dedication.' },
+  { pages: 1000,emoji: '🏆', title: 'MILLENNIUM',     sub: 'ONE THOUSAND PAGES. Legendary.' },
+];
+
+function checkPageMilestones(total) {
+  for (const m of MILESTONES) {
+    if (total >= m.pages && !state.stats.pageMilestones.includes(m.pages)) {
+      state.stats.pageMilestones.push(m.pages);
+      saveStats();
+      if (state.milestoneEnabled) showMilestone(m.emoji, m.title, m.sub);
+      return;
+    }
+  }
+}
+
+// ===== TOASTS =====
+function showToast(icon, title, msg) {
+  const container = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="toast-icon">${icon}</span><div><div class="toast-title">${title}</div><div class="toast-msg">${msg}</div></div>`;
+  container.appendChild(t);
+  setTimeout(() => {
+    t.classList.add('out');
+    setTimeout(() => t.remove(), 400);
+  }, 4000);
+}
+
+// ===== MILESTONE OVERLAY =====
+function showMilestone(emoji, title, sub) {
+  document.getElementById('milestone-emoji').textContent = emoji;
+  document.getElementById('milestone-title').textContent = title;
+  document.getElementById('milestone-sub').textContent = sub;
+  document.getElementById('milestone-overlay').classList.add('show');
+}
+
+document.getElementById('milestone-close').addEventListener('click', () => {
+  document.getElementById('milestone-overlay').classList.remove('show');
+});
+
+// ===== FILE LOADING =====
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) openFile(file);
+});
+fileInput.addEventListener('change', e => { if (e.target.files[0]) openFile(e.target.files[0]); });
+
+async function openFile(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  document.getElementById('book-title-nav').textContent = file.name.replace(/\.(pdf|epub)$/i, '');
+
+  if (ext === 'pdf') {
+    await openPDF(file);
+  } else if (ext === 'epub') {
+    await openEPUB(file);
+  } else {
+    showToast('⚠️', 'Unsupported Format', 'Please open a PDF or EPUB file.');
+    return;
+  }
+
+  document.getElementById('landing').classList.add('gone');
+  setTimeout(() => document.getElementById('landing').style.display = 'none', 700);
+  startSession();
+  updateLandingStats();
+}
+
+// ===== PDF READER =====
+async function openPDF(file) {
+  state.mode = 'pdf';
+  const shell = document.getElementById('reader-shell');
+  const ls = document.getElementById('loading-screen');
+  shell.classList.add('active');
+  ls.classList.remove('gone');
+
+  const ab = await file.arrayBuffer();
+  const task = pdfjsLib.getDocument({ data: ab });
+  task.onProgress = ({ loaded, total }) => {
+    const pct = total ? Math.round(loaded / total * 100) : 0;
+    document.getElementById('loading-pct-text').textContent = pct + '%';
+  };
+  state.pdfDoc = await task.promise;
+  state.totalPages = state.pdfDoc.numPages;
+
+  document.getElementById('page-total-nav').textContent = '/ ' + state.totalPages;
+  document.getElementById('page-input-nav').max = state.totalPages;
+  document.getElementById('prev-btn').disabled = false;
+  document.getElementById('next-btn').disabled = false;
+
+  await buildPDFLayout();
+  ls.classList.add('gone');
+  setupScrollObserver();
+  renderNearby(1);
+
+  showToast('📖', 'Book Opened', `${state.totalPages} pages ready to explore`);
+}
+
+async function buildPDFLayout() {
+  const wrapper = document.getElementById('pages-wrapper');
+  wrapper.innerHTML = '';
+  state.pageSlots = {};
+
+  const scale = computeScale();
+  const firstPage = await state.pdfDoc.getPage(1);
+  const vp = firstPage.getViewport({ scale });
+  const w = Math.floor(vp.width);
+  const h = Math.floor(vp.height);
+
+  for (let i = 1; i <= state.totalPages; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'page-slot page-placeholder-inner';
+    slot.style.width = w + 'px';
+    slot.style.height = h + 'px';
+    slot.dataset.page = i;
+
+    const lbl = document.createElement('div');
+    lbl.className = 'page-num-label';
+    lbl.textContent = i;
+    slot.appendChild(lbl);
+
+    wrapper.appendChild(slot);
+    state.pageSlots[i] = slot;
+  }
+}
+
+function computeScale() {
+  return typeof state.zoom === 'number' ? state.zoom : (scrollEl.clientWidth - 48) / 612;
+}
+
+function setupScrollObserver() {
+  if (state.pageObserver) state.pageObserver.disconnect();
+  const scrollEl = document.getElementById('scroll-container');
+
+  state.pageObserver = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      const pg = parseInt(e.target.dataset.page);
+      onPageVisible(pg);
+    }
+  }, { root: scrollEl, threshold: 0.4 });
+
+  Object.values(state.pageSlots).forEach(s => state.pageObserver.observe(s));
+}
+
+function onPageVisible(pg) {
+  if (pg === state.currentPage) return;
+  const prev = state.currentPage;
+  state.currentPage = pg;
+
+  document.getElementById('page-input-nav').value = pg;
+
+  // Progress bar
+  const pct = (pg / state.totalPages * 100).toFixed(1);
+  document.getElementById('read-progress-bar').style.width = pct + '%';
+
+  // Count pages read
+  if (pg > prev) {
+    const pagesRead = pg - prev;
+    state.sessionPages += pagesRead;
+    state.stats.totalPagesEver += pagesRead;
+    document.getElementById('session-pages-count').textContent = state.sessionPages;
+    document.getElementById('stat-pages').textContent = state.stats.totalPagesEver;
+    document.getElementById('settings-total-pages').textContent = state.stats.totalPagesEver;
+    addXP(pagesRead * XP_PER_PAGE);
+    checkPageMilestones(state.stats.totalPagesEver);
+    saveStats();
+
+    // WPM estimate (avg 300 words/page)
+    const elapsed = (Date.now() - state.lastPageTime) / 60000;
+    if (elapsed > 0.1 && elapsed < 10) {
+      const wpm = Math.round(300 / elapsed);
+      document.getElementById('wpm-display').textContent = `${wpm} wpm`;
+    }
+    state.lastPageTime = Date.now();
+  }
+
+  renderNearby(pg);
+  resetIdleTimer();
+}
+
+// ===== RENDER QUEUE =====
+function renderNearby(pg, ahead = 3) {
+  for (let i = Math.max(1, pg - ahead); i <= Math.min(state.totalPages, pg + ahead); i++) {
+    enqueueRender(i);
+  }
+}
+
+function enqueueRender(pg) {
+  if (state.pendingRenders.has(pg)) return;
+  const slot = state.pageSlots[pg];
+  if (!slot || slot.querySelector('canvas')) return;
+  state.pendingRenders.add(pg);
+  processQueue();
+}
+
+async function processQueue() {
+  if (state.rendering || state.pendingRenders.size === 0) return;
+  let best = null, bestDist = Infinity;
+  for (const p of state.pendingRenders) {
+    const d = Math.abs(p - state.currentPage);
+    if (d < bestDist) { bestDist = d; best = p; }
+  }
+  if (best === null) return;
+  state.pendingRenders.delete(best);
+  state.rendering = true;
+  await renderPage(best);
+  state.rendering = false;
+  processQueue();
+}
+
+async function renderPage(pg) {
+  const slot = state.pageSlots[pg];
+  if (!slot || slot.querySelector('canvas')) return;
+  try {
+    const page = await state.pdfDoc.getPage(pg);
+    const scale = computeScale();
+    const vp = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.floor(vp.width);
+    canvas.height = Math.floor(vp.height);
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    const lbl = slot.querySelector('.page-num-label');
+    slot.classList.remove('page-placeholder-inner');
+    slot.style.width = ''; slot.style.height = '';
+    slot.innerHTML = '';
+    slot.appendChild(canvas);
+    if (lbl) slot.appendChild(lbl);
+  } catch(e) { console.warn('render error', pg, e); }
+}
+
+function scrollToPage(pg, smooth = true) {
+  const slot = state.pageSlots[pg];
+  if (!slot) return;
+  slot.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
+  renderNearby(pg);
+}
+
+// ===== EPUB READER =====
+async function openEPUB(file) {
+  state.mode = 'epub';
+  const epubContainer = document.getElementById('epub-container');
+  const epubText = document.getElementById('epub-text');
+  epubContainer.classList.add('active');
+
+  document.getElementById('prev-btn').disabled = true;
+  document.getElementById('next-btn').disabled = true;
+
+  showToast('⏳', 'Loading EPUB', 'Extracting book content…');
+
+  try {
+    const ab = await file.arrayBuffer();
+    const zip = await JSZip.loadAsync(ab);
+
+    // Find OPF file
+    const containerXml = await zip.file('META-INF/container.xml').async('text');
+    const parser = new DOMParser();
+    const containerDoc = parser.parseFromString(containerXml, 'text/xml');
+    const opfPath = containerDoc.querySelector('rootfile').getAttribute('full-path');
+    const opfDir = opfPath.includes('/') ? opfPath.substring(0, opfPath.lastIndexOf('/') + 1) : '';
+
+    const opfXml = await zip.file(opfPath).async('text');
+    const opfDoc = parser.parseFromString(opfXml, 'text/xml');
+
+    // Get spine items
+    const manifest = {};
+    opfDoc.querySelectorAll('manifest item').forEach(item => {
+      manifest[item.getAttribute('id')] = {
+        href: item.getAttribute('href'),
+        type: item.getAttribute('media-type'),
+      };
+    });
+
+    const spineItems = [];
+    opfDoc.querySelectorAll('spine itemref').forEach(ref => {
+      const id = ref.getAttribute('idref');
+      if (manifest[id]) spineItems.push(manifest[id].href);
+    });
+
+    // Extract all text
+    let fullHTML = '';
+    let images = {};
+
+    // Pre-load images
+    for (const [path, zipEntry] of Object.entries(zip.files)) {
+      if (/\.(png|jpg|jpeg|gif|svg)$/i.test(path)) {
+        try {
+          const blob = await zipEntry.async('blob');
+          const url = URL.createObjectURL(blob);
+          const key = path.replace(/^.*\//, '');
+          images[key] = url;
+        } catch(e) {}
+      }
+    }
+
+    for (const href of spineItems) {
+      const fullPath = opfDir + href;
+      const file = zip.file(fullPath) || zip.file(href);
+      if (!file) continue;
+      let html = await file.async('text');
+
+      // Fix image sources
+      html = html.replace(/src=["']([^"']+)["']/g, (match, src) => {
+        const key = src.replace(/^.*\//, '');
+        if (images[key]) return `src="${images[key]}"`;
+        return match;
+      });
+
+      // Extract body content
+      const doc = parser.parseFromString(html, 'text/html');
+      const body = doc.body;
+      if (body) fullHTML += body.innerHTML + '\n';
+    }
+
+    epubText.innerHTML = fullHTML;
+
+    // Apply theme to epub text
+    applyEpubStyles();
+
+    // Count approximate pages
+    const words = epubText.textContent.split(/\s+/).length;
+    state.totalPages = Math.ceil(words / 250);
+    document.getElementById('page-total-nav').textContent = `~${state.totalPages}p`;
+
+    // Scroll observation for progress
+    setupEpubProgress();
+
+    showToast('📖', 'Book Ready', `~${words.toLocaleString()} words loaded`);
+  } catch(e) {
+    showToast('⚠️', 'EPUB Error', 'Could not parse this EPUB file.');
+    console.error(e);
+  }
+}
+
+function setupEpubProgress() {
+  const container = document.getElementById('epub-container');
+  container.addEventListener('scroll', () => {
+    const pct = container.scrollTop / (container.scrollHeight - container.clientHeight);
+    document.getElementById('read-progress-bar').style.width = (pct * 100).toFixed(1) + '%';
+
+    const pg = Math.ceil(pct * state.totalPages);
+    if (pg !== state.currentPage && pg > 0) {
+      onPageVisible(pg);
+    }
+    resetIdleTimer();
+  });
+}
+
+function applyEpubStyles() {
+  const epubText = document.getElementById('epub-text');
+  epubText.style.fontFamily = state.fontFamily || "var(--font-family)";
+  epubText.style.fontSize = (state.fontSize || 19) + 'px';
+  epubText.style.lineHeight = (state.lineHeight || 1.85);
+}
+
+// ===== NAVIGATION =====
+document.getElementById('prev-btn').addEventListener('click', () => {
+  if (state.mode === 'pdf' && state.currentPage > 1) scrollToPage(state.currentPage - 1);
+});
+document.getElementById('next-btn').addEventListener('click', () => {
+  if (state.mode === 'pdf' && state.currentPage < state.totalPages) scrollToPage(state.currentPage + 1);
+});
+document.getElementById('page-input-nav').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const pg = parseInt(e.target.value);
+    if (state.mode === 'pdf' && pg >= 1 && pg <= state.totalPages) scrollToPage(pg);
+  }
+});
+
+// ===== ZOOM =====
+document.getElementById('zoom-in-btn').addEventListener('click', () => changeZoom(0.1));
+document.getElementById('zoom-out-btn').addEventListener('click', () => changeZoom(-0.1));
+
+async function changeZoom(delta) {
+  if (state.mode !== 'pdf' || !state.pdfDoc) return;
+  state.zoom = Math.max(0.4, Math.min(2.5, (typeof state.zoom === 'number' ? state.zoom : 1.0) + delta));
+  document.getElementById('zoom-display').textContent = Math.round(state.zoom * 100) + '%';
+  const saved = state.currentPage;
+  state.pendingRenders.clear();
+  await buildPDFLayout();
+  setupScrollObserver();
+  setTimeout(() => scrollToPage(saved, false), 50);
+  renderNearby(saved);
+}
+
+// ===== FOCUS MODE =====
+document.getElementById('focus-btn').addEventListener('click', toggleFocus);
+document.addEventListener('keydown', e => {
+  if (e.key === 'f' || e.key === 'F') toggleFocus();
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowDown') && state.mode === 'pdf') scrollToPage(state.currentPage + 1);
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowUp') && state.mode === 'pdf') scrollToPage(state.currentPage - 1);
+});
+
+function toggleFocus() {
+  document.body.classList.toggle('focus-mode');
+  document.getElementById('focus-btn').classList.toggle('active');
+}
+
+// ===== SETTINGS PANEL =====
+document.getElementById('settings-btn').addEventListener('click', () => {
+  document.getElementById('settings-panel').classList.toggle('open');
+  document.getElementById('settings-btn').classList.toggle('active');
+  updateSettingsDisplay();
+});
+
+function updateSettingsDisplay() {
+  document.getElementById('settings-total-pages').textContent = state.stats.totalPagesEver;
+  document.getElementById('settings-sessions').textContent = state.stats.totalSessions;
+  document.getElementById('settings-best-streak').textContent = state.stats.bestStreak;
+  document.getElementById('settings-xp').textContent = state.stats.xp + ' / ' + state.stats.xpToNext;
+}
+
+// Theme swatches
+document.querySelectorAll('.swatch').forEach(swatch => {
+  swatch.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active-swatch'));
+    swatch.classList.add('active-swatch');
+    document.body.dataset.theme = swatch.dataset.theme;
+    applyEpubStyles();
+  });
+});
+
+// Font size
+const fontSlider = document.getElementById('font-size-slider');
+fontSlider.addEventListener('input', () => {
+  const val = parseInt(fontSlider.value);
+  document.getElementById('font-size-val').textContent = val + 'px';
+  document.documentElement.style.setProperty('--font-size', val + 'px');
+  state.fontSize = val;
+  applyEpubStyles();
+});
+
+// Line height
+const lhSlider = document.getElementById('line-height-slider');
+lhSlider.addEventListener('input', () => {
+  const val = (parseInt(lhSlider.value) / 100).toFixed(2);
+  document.getElementById('line-height-val').textContent = val;
+  document.documentElement.style.setProperty('--line-height', val);
+  state.lineHeight = parseFloat(val);
+  applyEpubStyles();
+});
+
+// Font family
+document.getElementById('font-family-select').addEventListener('change', e => {
+  document.documentElement.style.setProperty('--font-family', e.target.value);
+  state.fontFamily = e.target.value;
+  applyEpubStyles();
+});
+
+// Toggles
+function bindToggle(id, onSet, initial = true) {
+  const el = document.getElementById(id);
+  if (initial) el.classList.add('on');
+  el.addEventListener('click', () => {
+    el.classList.toggle('on');
+    onSet(el.classList.contains('on'));
+  });
+}
+
+bindToggle('nudge-toggle', val => { state.nudgeEnabled = val; });
+bindToggle('milestone-toggle', val => { state.milestoneEnabled = val; });
+bindToggle('ambient-sound-toggle2', val => { if (val) startAmbient(); else stopAmbient(); }, false);
+
+// ===== AMBIENT FIREPLACE SOUND (Web Audio) =====
+document.getElementById('sound-btn').addEventListener('click', () => {
+  state.soundOn = !state.soundOn;
+  if (state.soundOn) {
+    startAmbient();
+    document.getElementById('sound-btn').textContent = '🔊';
+    document.getElementById('sound-btn').classList.add('active');
+    document.getElementById('ambient-sound-toggle2').classList.add('on');
+  } else {
+    stopAmbient();
+    document.getElementById('sound-btn').textContent = '🔕';
+    document.getElementById('sound-btn').classList.remove('active');
+    document.getElementById('ambient-sound-toggle2').classList.remove('on');
+  }
+});
+
+function startAmbient() {
+  if (state.audioCtx) return;
+  try {
+    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = state.audioCtx;
+
+    // Pink noise (fire crackle base)
+    const bufferSize = ctx.sampleRate * 4;
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      b0=0.99886*b0+white*0.0555179; b1=0.99332*b1+white*0.0750759;
+      b2=0.96900*b2+white*0.1538520; b3=0.86650*b3+white*0.3104856;
+      b4=0.55000*b4+white*0.5329522; b5=-0.7616*b5-white*0.0168980;
+      data[i] = (b0+b1+b2+b3+b4+b5+b6+white*0.5362) * 0.11;
+      b6 = white * 0.115926;
+    }
+
+    const noiseSource = ctx.createBufferSource();
+    noiseSource.buffer = noiseBuffer;
+    noiseSource.loop = true;
+
+    // Low-pass filter for warmth
+    const lpf = ctx.createBiquadFilter();
+    lpf.type = 'lowpass';
+    lpf.frequency.value = 800;
+    lpf.Q.value = 0.5;
+
+    // Gain with gentle LFO for flickering effect
+    const gainNode = ctx.createGain();
+    gainNode.gain.value = 0.18;
+
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.4;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 0.06;
+    lfo.connect(lfoGain);
+    lfoGain.connect(gainNode.gain);
+    lfo.start();
+
+    noiseSource.connect(lpf);
+    lpf.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    noiseSource.start();
+
+    state.fireNodes = [noiseSource, lfo, gainNode];
+    state.soundOn = true;
+  } catch(e) { console.warn('Audio not supported', e); }
+}
+
+function stopAmbient() {
+  if (!state.audioCtx) return;
+  try {
+    state.fireNodes.forEach(n => { try { n.stop && n.stop(); } catch(e){} });
+    state.audioCtx.close();
+  } catch(e) {}
+  state.audioCtx = null;
+  state.fireNodes = [];
+  state.soundOn = false;
+}
+
+// ===== LANDING STATS =====
+function updateLandingStats() {
+  document.getElementById('stat-pages').textContent = state.stats.totalPagesEver;
+  document.getElementById('stat-minutes').textContent = state.stats.todayMinutes;
+  document.getElementById('stat-books').textContent = state.stats.booksOpened;
+  document.getElementById('stat-streak2').textContent = state.stats.currentStreak;
+}
+
+// ===== INIT =====
+function init() {
+  renderStreak();
+  renderXP();
+  updateLandingStats();
+  resetIdleTimer();
+
+  // Check today's streak
+  const today = new Date().toDateString();
+  if (state.stats.todayDate !== today) {
+    state.stats.todayMinutes = 0;
+    state.stats.todayDate = today;
+    saveStats();
+  }
+  document.getElementById('goal-current').textContent = state.stats.todayMinutes;
+  document.getElementById('stat-minutes').textContent = state.stats.todayMinutes;
+
+  // Welcome back toast after delay if returning user
+  if (state.stats.totalSessions > 1) {
+    setTimeout(() => {
+      const msgs = [
+        `Welcome back! ${state.stats.currentStreak > 0 ? `🔥 ${state.stats.currentStreak}-day streak!` : 'Start your streak today.'}`,
+        `Ready to read? You've read ${state.stats.totalPagesEver} pages so far!`,
+        `Your sanctuary awaits. ${state.stats.currentStreak > 2 ? `${state.stats.currentStreak} days strong 🔥` : ''}`,
+      ];
+      showToast('👋', 'Welcome Back', msgs[Math.floor(Math.random() * msgs.length)]);
+    }, 1200);
+  }
+}
+
+init();
+</script>
+
+<!-- iOS Install Banner -->
+<div id="ios-install-banner">
+  <div class="ios-banner-icon">🔥</div>
+  <div class="ios-banner-text">
+    <div class="ios-banner-title">ADD EMBER TO HOME SCREEN</div>
+    <div class="ios-banner-sub">Tap <span>⎋ Share</span> then <span>"Add to Home Screen"</span> for the app experience</div>
+  </div>
+  <button id="ios-banner-close">✕</button>
+</div>
+
+<script>
+// ===== SERVICE WORKER REGISTRATION =====
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('Ember SW registered:', reg.scope))
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+// ===== iOS INSTALL BANNER =====
+(function() {
+  // Only show on iOS Safari, not in standalone mode, not already dismissed
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.navigator.standalone === true;
+  const dismissed = localStorage.getItem('ember_banner_dismissed');
+  const lastDismiss = parseInt(dismissed || '0');
+  const sevenDays = 7 * 24 * 60 * 60 * 1000;
+
+  if (isIOS && !isStandalone && (Date.now() - lastDismiss > sevenDays)) {
+    const banner = document.getElementById('ios-install-banner');
+    // Show after 3 seconds
+    setTimeout(() => banner.classList.add('visible'), 3000);
+
+    document.getElementById('ios-banner-close').addEventListener('click', () => {
+      banner.classList.remove('visible');
+      localStorage.setItem('ember_banner_dismissed', Date.now().toString());
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
